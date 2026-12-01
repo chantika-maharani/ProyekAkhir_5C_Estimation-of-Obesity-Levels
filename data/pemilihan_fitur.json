@@ -1,0 +1,97 @@
+{
+  "k_terpilih": 5,
+  "asal_k": "ditetapkan kelompok lewat K_KELOMPOK (usulan otomatis: 10)",
+  "himpunan_A": {
+    "fitur": [
+      "FCVC",
+      "NCP",
+      "CH2O",
+      "FAF",
+      "TUE"
+    ],
+    "silhouette": 0.2039,
+    "davies_bouldin": 1.4021,
+    "inertia": 5743.54
+  },
+  "himpunan_B": {
+    "fitur": [
+      "FCVC",
+      "NCP",
+      "CH2O",
+      "FAF",
+      "TUE"
+    ],
+    "silhouette": 0.2039,
+    "davies_bouldin": 1.4021,
+    "inertia": 5743.54
+  },
+  "dibuang_kembar": [],
+  "dibuang_datar": [],
+  "himpunan_terpilih": "B",
+  "fitur_terpilih": [
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE"
+  ],
+  "metrik_utama": {
+    "silhouette": 0.2039
+  },
+  "metrik_pendukung": {
+    "inertia": 5743.54,
+    "davies_bouldin": 1.4021
+  },
+  "catatan": "Selisihnya di bawah 0,01 sehingga kedua himpunan praktis setara. Himpunan dengan fitur lebih sedikit tetap dipilih karena aplikasi webnya meminta lebih sedikit isian kepada pengguna.",
+  "jumlah_anggota": {
+    "0": 523,
+    "1": 374,
+    "2": 511,
+    "3": 419,
+    "4": 260
+  },
+  "profil_relatif": {
+    "0": {
+      "FCVC": 0.43,
+      "NCP": 0.56,
+      "CH2O": 0.44,
+      "FAF": 1.16,
+      "TUE": 0.23
+    },
+    "1": {
+      "FCVC": 0.02,
+      "NCP": -1.65,
+      "CH2O": -0.25,
+      "FAF": -0.09,
+      "TUE": -0.5
+    },
+    "2": {
+      "FCVC": -0.94,
+      "NCP": 0.51,
+      "CH2O": -0.35,
+      "FAF": -0.28,
+      "TUE": -0.46
+    },
+    "3": {
+      "FCVC": 0.97,
+      "NCP": 0.42,
+      "CH2O": 0.11,
+      "FAF": -0.71,
+      "TUE": -0.32
+    },
+    "4": {
+      "FCVC": -0.6,
+      "NCP": -0.43,
+      "CH2O": 0.0,
+      "FAF": -0.5,
+      "TUE": 1.66
+    }
+  },
+  "nama_otomatis": {
+    "0": "FAF tinggi, NCP tinggi",
+    "1": "NCP rendah, TUE rendah",
+    "2": "FCVC rendah, NCP tinggi",
+    "3": "FCVC tinggi, FAF rendah",
+    "4": "TUE tinggi, FCVC rendah"
+  }
+}
