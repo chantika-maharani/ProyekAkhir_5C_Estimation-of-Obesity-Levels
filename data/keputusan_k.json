@@ -1,0 +1,9 @@
+{
+  "k_kelompok": 5,
+  "alasan": "ditetapkan kelompok lewat K_KELOMPOK (usulan otomatis: 10)",
+  "k_tiap_varian": {
+    "1": 5,
+    "2": 10,
+    "3": 10
+  }
+}
