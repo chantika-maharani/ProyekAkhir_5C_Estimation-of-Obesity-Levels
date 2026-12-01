@@ -1,0 +1,4 @@
+Varian,Dikerjakan,Kriteria,Cara memilih,k terpilih,Silhouette,Davies-Bouldin,Inertia
+Varian 1,Anggota 1,Metode Elbow,titik siku kurva inertia,5,0.1637,1.8619,10573.22
+Varian 2,Anggota 2,Silhouette Score,nilai tertinggi,10,0.1844,1.6492,8099.38
+Varian 3,Anggota 3,Davies-Bouldin Index,nilai terendah,10,0.1844,1.6492,8099.38
