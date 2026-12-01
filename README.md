@@ -1,61 +1,344 @@
-# Proyek Akhir Pembelajaran Mesin (INF62325)
+# Proyek Akhir Pembelajaran Mesin
+
 ## Analisis Klastering Tingkat Obesitas Berdasarkan Kebiasaan Makan dan Aktivitas Fisik Menggunakan K-Means
 
-### Anggota Kelompok
-- **Intan Fairuz Nur Asiyah** (2488010005)  
-*(Varian Dasar)*
-- **Tiara Salsabila** (2488010045)  
-*(Varian Parameter/Perlakuan Data)*
-- **Chantika Maharani** (2488010080)  
-*(Varian Pemilihan Fitur)*
+Proyek ini merupakan tugas akhir mata kuliah **Pembelajaran Mesin** kelas **Informatika 5C**. Proyek bertujuan melakukan analisis klastering terhadap data kebiasaan makan dan aktivitas fisik menggunakan algoritma **K-Means** untuk membentuk kelompok dengan karakteristik yang berbeda.
 
+### Akses Proyek
+
+**Aplikasi Web (Streamlit):**  
+https://proyekakhir-obesity.streamlit.app/
+
+**Repository GitHub:**  
+https://github.com/tiara-salsabila/ProyekAkhir_5C_Estimation-of-Obesity-Levels
+
+**Dataset UCI Machine Learning Repository:**  
+https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition
+
+---
+
+## 1. Anggota Kelompok
+
+| Nama | NIM | Bagian |
+|---|---|---|
+| Intan Fairuz Nur Asiyah | 2488010005 | Varian Dasar |
+| Tiara Salsabila | 2488010045 | Varian Parameter/Perlakuan Data |
+| Chantika Maharani | 2488010080 | Varian Pemilihan Fitur |
 
 **Kelas:** Informatika 5C
 
 ---
 
-### Informasi Proyek
-- **Paket Dataset:** Estimation of Obesity Levels Based On Eating Habits and Physical Condition
-- **Metode:** K-Means Clustering (Metode 3)
-- **Repositori GitHub:** [Project-UAS-Dataset8-5C](https://github.com/chantika-maharani/Project-UAS-Dataset8)
+## 2. Deskripsi Proyek
+
+Proyek ini menggunakan metode **unsupervised learning** dengan algoritma **K-Means Clustering** untuk mengelompokkan data berdasarkan kebiasaan makan dan aktivitas fisik.
+
+Analisis dilakukan melalui beberapa tahap, yaitu:
+
+1. Eksplorasi dataset.
+2. Pembersihan dan praproses data.
+3. Eksperimen beberapa varian penentuan jumlah klaster.
+4. Perbandingan hasil varian.
+5. Pemilihan fitur.
+6. Pembentukan model K-Means akhir.
+7. Profiling dan pemberian nama pada setiap segmen.
+8. Implementasi model ke dalam aplikasi web menggunakan Streamlit.
+
+Model akhir digunakan untuk menentukan **segmen karakteristik pengguna**, bukan untuk memprediksi diagnosis medis atau menentukan status obesitas seseorang secara klinis.
 
 ---
 
-### Deskripsi Dataset
-Dataset yang digunakan berasal dari UCI Machine Learning Repository yaitu **Estimation of Obesity Levels Based On Eating Habits and Physical Condition**. Dataset ini mencakup data estimasi tingkat obesitas individu yang berasal dari negara Meksiko, Peru, dan Kolombia. Setiap baris data diberi label variabel target kelas `NObeyesdad` (tingkat obesitas) yang dikategorikan ke dalam tujuh tingkatan, mulai dari berat badan kurang hingga obesitas tipe III. Berdasarkan dokumentasi resminya, sekitar 77% data dibangkitkan secara sintetis menggunakan *tool* Weka dan filter SMOTE, sedangkan 23% sisanya dikumpulkan langsung dari responden melalui platform web.
+## 3. Dataset
 
-Berdasarkan pemeriksaan mandiri melalui Google Colab:
-- **Jumlah Baris (`df.shape`):** 2.111 baris (*records*)
-- **Jumlah Kolom (`df.shape`):** 17 kolom (*attributes*)
-- **Jumlah Nilai Kosong (`df.isnull().sum()`):** 0
-- **Jumlah Baris Duplikat (`df.duplicated().sum()`):** 24 baris
-- **Tautan Sumber Dataset:** [UCI Estimation of Obesity Levels Dataset](https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition)
-- **Fitur yang Digunakan:** `FAVC`, `FCVC`, `CAEC`, `FAF`, dan `TUE`.
+Dataset yang digunakan adalah **Estimation of Obesity Levels Based on Eating Habits and Physical Condition** dari **UCI Machine Learning Repository**.
 
----
+**Sumber dataset:**  
+https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition
 
-Pada cabang klastering tidak ada pemisahan data latih dan data uji, karena tidak ada label yang diuji. Pembersihan dilakukan sekali atas seluruh data: buang duplikat (24 baris), pilih lima fitur sesuai proposal (FAVC, FCVC, CAEC, FAF, TUE) dan buang 12 kolom lainnya termasuk label NObeyesdad (dataset ini tidak punya kolom identitas), kodekan FAVC (no=0, yes=1) dan CAEC (no=0, Sometimes=1, Frequently=2, Always=3), imputasi median (tidak ada nilai hilang), lalu pembatasan pencilan dengan IQR 1,5 hanya pada FCVC, FAF, dan TUE. Hasilnya disimpan sebagai data_bersih.csv dan dipakai ketiga varian apa adanya. Penskalaan tidak dilakukan pada tahap pembersihan, melainkan di dalam tiap varian dan sekali lagi saat model final dilatih: StandardScaler di-fit satu kali pada data bersih, lalu disimpan sebagai scaler.pkl dan dipakai aplikasi web dengan transform, bukan fit_transform. Aplikasi web memakai fungsi kodekan yang sama dari alat.py agar masukan pengguna (ya/tidak dan kadang-kadang/sering/selalu) diubah ke angka dengan cara yang sama seperti di notebook. One-hot tidak dipakai; CAEC diperlakukan ordinal dengan asumsi jarak antartingkat sama, yang perlu disebut sebagai keterbatasan.
+### Kondisi Dataset
 
-Mengapa berbeda dari cabang klasifikasi. Pada k-NN urutan wajibnya adalah bersihkan, pisahkan data, baru skalakan — penskalaan sebelum pemisahan membuat statistik data uji bocor ke pelatihan. Pada klastering tidak ada pemisahan, sehingga yang dijaga bukan kebocoran antar-himpunan, melainkan kesamaan skala dan pengodean antara notebook dan aplikasi web.
+- Jumlah data awal: **2.111 baris**
+- Jumlah atribut: **17 kolom**
+- Missing value: **0**
+- Data duplikat: **24 baris**
+- Data setelah pembersihan: **2.087 baris**
 
-### Pertanyaan Analitik
-> Ada berapa kelompok alami responden berdasarkan pola makan dan aktivitas, serta bagaimana masing-masing karakteristik kelompok yang terbentuk dengan menggunakan K-Means?
+Data kemudian diproses sebelum digunakan dalam pemodelan klastering.
 
 ---
 
-### Pembagian Varian Eksperimen
-- **Intan Fairuz Nur Asiyah (Varian Dasar):** Membuat model klaster K-Means dasar menggunakan 5 fitur terpilih (`FAVC`, `FCVC`, `CAEC`, `FAF`, `TUE`) serta mengevaluasi sebaran klaster awalnya.
-- **Tiara Salsabila (Varian Parameter / Perlakuan Data):** Melakukan uji coba penentuan jumlah klaster optimal ($k$) menggunakan Metode *Elbow* dan *Silhouette Score*, serta membandingkan hasil klaster sebelum dan sesudah penerapan *feature scaling*.
-- **Chantika Maharani (Varian Pemilihan Fitur):** Membandingkan hasil pembentukan klaster K-Means dengan membedakan kombinasi subset fitur (misalnya membandingkan klaster yang dibentuk khusus dari fitur pola makan saja vs fitur aktivitas fisik), lalu menyusun profil serta penamaan tiap klaster.
+## 4. Praproses Data
+
+Tahapan praproses meliputi:
+
+- Pemeriksaan struktur dan tipe data.
+- Pemeriksaan missing value.
+- Pemeriksaan data duplikat.
+- Penghapusan data duplikat.
+- Pemilihan atribut yang relevan.
+- Standardisasi fitur menggunakan `StandardScaler`.
+
+Standardisasi dilakukan agar setiap fitur memiliki skala yang sebanding sebelum digunakan oleh K-Means.
 
 ---
 
-### Cara Menjalankan Aplikasi & Notebook
+## 5. Eksperimen Varian
 
-#### 1. Prasyarat
-Pastikan perangkat Anda sudah terinstal **Python 3.8+** dan **Git**.
+Proyek membandingkan beberapa pendekatan untuk menentukan jumlah klaster dan konfigurasi model.
 
-#### 2. Clone Repositori
+### Varian 1 — Metode Elbow
+
+Menggunakan metode **Elbow** untuk melihat perubahan nilai inertia pada beberapa nilai `k`.
+
+Hasil:
+
+- Fitur: `Age`, `Height`, `Weight`, `FCVC`, `NCP`, `CH2O`, `FAF`, `TUE`
+- `k` yang digunakan: **5**
+- Silhouette Score: **0.1637**
+- Inertia: **10573.22**
+
+### Varian 2 — Silhouette Score
+
+Menggunakan **Silhouette Score** untuk membandingkan kualitas pemisahan klaster.
+
+Hasil utama:
+
+- Fitur: `FAVC`, `FCVC`, `CAEC`, `FAF`, `TUE`
+- `k` berdasarkan Silhouette Score: **2**
+- Silhouette Score: **0.4060**
+- Davies-Bouldin Index: **1.2397**
+- Inertia: **8264.52**
+
+### Varian 3 — Davies-Bouldin Index
+
+Menggunakan **Davies-Bouldin Index (DBI)** dengan kriteria nilai yang lebih rendah.
+
+Hasil:
+
+- Fitur: `Age`, `Height`, `Weight`, `FCVC`, `NCP`, `CH2O`, `FAF`, `TUE`
+- `k` berdasarkan DBI: **10**
+- DBI: **1.6492**
+- Silhouette Score: **0.1844**
+- Inertia: **8099.38**
+
+Hasil ketiga varian kemudian dibandingkan sebagai dasar pembahasan dan pengambilan keputusan kelompok.
+
+---
+
+## 6. Model Akhir
+
+Berdasarkan keputusan kelompok, model akhir menggunakan **K-Means dengan 5 klaster**.
+
+### Konfigurasi Model
+
+| Komponen | Nilai |
+|---|---|
+| Algoritma | K-Means |
+| Jumlah klaster (`k`) | 5 |
+| Fitur | `FCVC`, `NCP`, `CH2O`, `FAF`, `TUE` |
+| `random_state` | 42 |
+| `n_init` | 20 |
+| Standardisasi | `StandardScaler` |
+| Scikit-learn | 1.6.1 |
+
+### Evaluasi Model
+
+| Metrik | Nilai |
+|---|---:|
+| Silhouette Score | **0.2039** |
+| Davies-Bouldin Index | **1.4021** |
+| Inertia | **5743.54** |
+
+Nilai tersebut digunakan untuk menggambarkan kualitas hasil pengelompokan pada model akhir.
+
+---
+
+## 7. Fitur Model Akhir
+
+Model akhir menggunakan lima fitur berikut:
+
+| Fitur | Keterangan |
+|---|---|
+| `FCVC` | Frekuensi konsumsi sayur |
+| `NCP` | Jumlah waktu makan utama per hari |
+| `CH2O` | Konsumsi air putih harian |
+| `FAF` | Frekuensi aktivitas fisik |
+| `TUE` | Waktu penggunaan perangkat teknologi |
+
+Pemilihan fitur dilakukan melalui tahap pemilihan fitur. Pada hasil akhir, himpunan fitur yang digunakan pada aplikasi adalah **Himpunan B** karena konfigurasi tersebut menggunakan jumlah input yang sesuai untuk implementasi aplikasi.
+
+---
+
+## 8. Hasil Segmentasi
+
+Model akhir menghasilkan lima segmen dengan karakteristik sebagai berikut:
+
+| Segmen | Karakteristik |
+|---|---|
+| Segmen 0 | FAF tinggi & NCP tinggi — aktif bergerak, makan teratur |
+| Segmen 1 | NCP rendah & TUE rendah — jarang makan utama, layar rendah |
+| Segmen 2 | FCVC rendah & NCP tinggi — kurang sayur, makan utama sering |
+| Segmen 3 | FCVC tinggi & FAF rendah — tinggi sayur, kurang gerak |
+| Segmen 4 | TUE tinggi & FCVC rendah — layar tinggi, kurang sayur |
+
+Nama segmen diberikan berdasarkan karakteristik fitur yang paling menonjol pada masing-masing hasil klaster.
+
+---
+
+## 9. Aplikasi Web
+
+Model telah diimplementasikan ke dalam aplikasi berbasis **Streamlit**.
+
+Aplikasi dapat diakses melalui:
+
+https://proyekakhir-obesity.streamlit.app/
+
+### Input Aplikasi
+
+Pengguna memasukkan nilai:
+
+- Frekuensi konsumsi sayur (`FCVC`)
+- Jumlah waktu makan utama (`NCP`)
+- Konsumsi air putih (`CH2O`)
+- Frekuensi aktivitas fisik (`FAF`)
+- Waktu penggunaan perangkat teknologi (`TUE`)
+
+### Alur Prediksi
+
+```text
+Input Pengguna
+      ↓
+Validasi Nilai
+      ↓
+StandardScaler
+      ↓
+Model K-Means
+      ↓
+Penentuan Segmen
+      ↓
+Karakteristik Segmen
+      ↓
+Saran Tindakan
+```
+
+Aplikasi menggunakan model yang telah disimpan dan **tidak melakukan pelatihan ulang model ketika aplikasi dijalankan**.
+
+---
+
+## 10. Struktur Repository
+
+```text
+ProyekAkhir_5C_Estimation-of-Obesity-Levels/
+│
+├── Notebook/
+│   ├── 01_eksplorasi.ipynb
+│   ├── 01_penyiapan_data_.ipynb
+│   ├── 02_praproses.ipynb
+│   ├── 03_varian_1.ipynb
+│   ├── 03_varian_2.ipynb
+│   ├── 03_varian_3.ipynb
+│   ├── 04_perbandingan.ipynb
+│   └── 06_aplikasi.ipynb
+│
+├── data/
+│   ├── raw.csv
+│   ├── obesity_uci_544.csv
+│   ├── data_bersih.csv
+│   ├── data_preprocessed.csv
+│   ├── hasil_klaster.csv
+│   ├── keputusan_k.json
+│   ├── pemilihan_fitur.json
+│   ├── tabel_perbandingan.csv
+│   ├── tabel_perbandingan.md
+│   ├── contoh_nilai_masukan.csv
+│   └── hasil_varian/
+│
+├── gambar/
+│   ├── eda_distribusi_terbaru.png
+│   ├── eda_korelasi_terbaru.png
+│   ├── pemilihan_fitur.png
+│   ├── varian1_elbow.png
+│   ├── varian2_silhouette.png
+│   └── varian3_davies_bouldin.png
+│
+├── laporan/
+│   └── 00_proposal_dataset8.pdf
+│
+├── model/
+│   ├── model.pkl
+│   ├── scaler.pkl
+│   ├── fitur.pkl
+│   ├── segmen.json
+│   ├── model_kmeans_varian2.pkl
+│   └── model_varian_3_kmeans.pkl
+│
+├── app.py
+├── alat.py
+└── requirements.txt
+```
+
+---
+
+## 11. Instalasi dan Menjalankan Aplikasi
+
+Pastikan Python telah terpasang, kemudian instal library yang diperlukan:
+
 ```bash
-git clone [https://github.com/chantika-maharani/Project-UAS-Dataset8.git](https://github.com/chantika-maharani/Project-UAS-Dataset8.git)
-cd Project-UAS-Dataset8
+pip install -r requirements.txt
+```
+
+Jalankan aplikasi dengan:
+
+```bash
+streamlit run app.py
+```
+
+Aplikasi kemudian dapat dibuka melalui alamat lokal yang diberikan oleh Streamlit.
+
+---
+
+## 12. Dependencies
+
+Library utama yang digunakan:
+
+```text
+streamlit
+scikit-learn==1.6.1
+pandas
+joblib
+```
+
+---
+
+## 13. File Penting
+
+| File | Fungsi |
+|---|---|
+| `app.py` | Menjalankan aplikasi Streamlit |
+| `alat.py` | Berisi fungsi pendukung pengolahan dan pemodelan |
+| `model/model.pkl` | Model K-Means akhir |
+| `model/scaler.pkl` | Scaler yang digunakan pada model |
+| `model/fitur.pkl` | Daftar fitur model akhir |
+| `model/segmen.json` | Informasi karakteristik dan nama segmen |
+| `data/data_bersih.csv` | Dataset setelah pembersihan |
+| `data/hasil_klaster.csv` | Hasil klastering |
+| `data/keputusan_k.json` | Keputusan jumlah klaster |
+| `data/pemilihan_fitur.json` | Hasil pemilihan fitur |
+| `Notebook/` | Seluruh proses eksplorasi, praproses, eksperimen, perbandingan, dan aplikasi |
+
+---
+
+## 14. Kesimpulan
+
+Proyek ini menerapkan **K-Means Clustering** untuk mengelompokkan data berdasarkan kebiasaan makan dan aktivitas fisik. Setelah melalui tahap eksplorasi, praproses, eksperimen beberapa varian, perbandingan, dan pemilihan fitur, model akhir menggunakan **5 klaster dengan lima fitur utama**, yaitu `FCVC`, `NCP`, `CH2O`, `FAF`, dan `TUE`.
+
+Model kemudian diimplementasikan ke dalam aplikasi Streamlit sehingga pengguna dapat memasukkan karakteristiknya dan memperoleh hasil segmentasi berdasarkan model yang telah dilatih.
+
+**Repository:**  
+https://github.com/tiara-salsabila/ProyekAkhir_5C_Estimation-of-Obesity-Levels
+
+**Aplikasi:**  
+https://proyekakhir-obesity.streamlit.app/
+
+**Dataset:**  
+https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition
