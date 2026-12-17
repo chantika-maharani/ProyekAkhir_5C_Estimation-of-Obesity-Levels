@@ -10,7 +10,7 @@ Proyek ini merupakan tugas akhir mata kuliah **Pembelajaran Mesin** kelas **Info
 https://proyekakhir-obesity.streamlit.app/
 
 **Repository GitHub:**  
-https://github.com/tiara-salsabila/ProyekAkhir_5C_Estimation-of-Obesity-Levels
+[https://github.com/chantika-maharani/ProyekAkhir_5C_Estimation-of-Obesity-Levels]
 
 **Dataset UCI Machine Learning Repository:**  
 https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition
@@ -21,9 +21,9 @@ https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+ea
 
 | Nama | NIM | Bagian |
 |---|---|---|
-| Intan Fairuz Nur Asiyah | 2488010005 | Varian Dasar |
-| Tiara Salsabila | 2488010045 | Varian Parameter/Perlakuan Data |
-| Chantika Maharani | 2488010080 | Varian Pemilihan Fitur |
+| Intan Fairuz Nur Asiyah | 2488010005 | Varian Elbow |
+| Tiara Salsabila | 2488010045 | Varian Silhouette Score |
+| Chantika Maharani | 2488010080 | Varian Davies-Bouldin Index |
 
 **Kelas:** Informatika 5C
 
@@ -335,7 +335,7 @@ Proyek ini menerapkan **K-Means Clustering** untuk mengelompokkan data berdasark
 Model kemudian diimplementasikan ke dalam aplikasi Streamlit sehingga pengguna dapat memasukkan karakteristiknya dan memperoleh hasil segmentasi berdasarkan model yang telah dilatih.
 
 **Repository:**  
-https://github.com/tiara-salsabila/ProyekAkhir_5C_Estimation-of-Obesity-Levels
+[https://github.com/chantika-maharani/ProyekAkhir_5C_Estimation-of-Obesity-Levels]
 
 **Aplikasi:**  
 https://proyekakhir-obesity.streamlit.app/
